@@ -59,7 +59,7 @@ covers:
       A value declared with $state updates every expression and element that reads it
       when it changes; objects and arrays are deeply reactive proxies, and
       $state.snapshot gives a plain copy.
-    aliases: [state, $state, reactivity, deep-reactivity]
+    aliases: [state, reactivity, deep-reactivity]
   derived-state:
     summary: >
       A value computed from other state with $derived or $derived.by is recomputed
@@ -75,7 +75,7 @@ covers:
       A component's props are destructured from $props() with a TypeScript type on the
       destructuring; a child reports events through callback props, and $bindable marks
       a prop a parent may bind to.
-    aliases: [props, $props, callback-props, $bindable]
+    aliases: [props, callback-props, bindable]
   generic-components:
     summary: >
       A component declares type parameters with the generics attribute on its script tag,

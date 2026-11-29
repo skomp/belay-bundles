@@ -17,12 +17,12 @@ interface Book {
 type Filter = 'all' | 'unread' | 'read';
 ```
 
-`Book` arrives in lesson 03 and `Filter` in lesson 05. Every later lesson keys, toggles,
+`Book` arrives in lesson 02 and `Filter` in lesson 04. Every later lesson keys, toggles,
 filters, tests and persists by these fields.
 
 What breaks if a lesson contradicts it: keying `{#each}` by index or title breaks removal
-(lesson 03); a new or renamed field breaks the tests (lesson 06) and every saved list
-(lesson 07). A learner who wants another field may add it after the course; inside it, the
+(lesson 02); a new or renamed field breaks the tests (lesson 05) and every saved list
+(lesson 06). A learner who wants another field may add it after the course; inside it, the
 model is fixed. Resolved.
 
 ## Runes only {#runes-only}
@@ -40,17 +40,17 @@ Resolved.
 
 ## State ownership {#state-ownership}
 
-Lessons 02 to 07: the book list lives in `App.svelte` as `$state`. It travels down to child
+Lessons 01 to 06: the book list lives in `App.svelte` as `$state`. It travels down to child
 components as props, and changes come back up through callback props (`onToggle`,
 `onRemove`, `onAdd`).
 
-Lesson 08: the list moves into one class instance exported from `src/lib/books.svelte.ts`,
+Lesson 07: the list moves into one class instance exported from `src/lib/books.svelte.ts`,
 with the list as a `$state` field, the counts as `$derived` fields, and the operations as
 methods. Components import the instance.
 
-This order is deliberate. Lesson 08 has to start from the cost of passing the list and
+This order is deliberate. Lesson 07 has to start from the cost of passing the list and
 every callback down by hand. A learner who reaches for a module-level store before lesson
-08 has removed the problem lesson 08 solves: say so, and keep the state in `App.svelte`
+07 has removed the problem lesson 07 solves: say so, and keep the state in `App.svelte`
 until then. Resolved.
 
 ## Persistence format {#persistence-format}
@@ -68,5 +68,5 @@ loses every saved list. Resolved.
 ## Visual design {#visual-design}
 
 **Open, deliberately.** Layout, colours and CSS approach are the learner's choice. Lessons
-require only what a behaviour needs: a scoped style in lesson 01, a `class:` for read books
-in lesson 03, a transition in lesson 09. Do not grade appearance.
+require only what a behaviour needs: a scoped style in lesson 00, a `class:` for read books
+in lesson 02, a transition in lesson 08. Do not grade appearance.

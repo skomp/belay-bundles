@@ -29,7 +29,7 @@ not teach it.
 
 ## How this course teaches
 
-- **One project, start to finish.** You scaffold an empty project in lesson 01 and every
+- **One project, start to finish.** You scaffold an empty project in lesson 00 and every
   lesson changes the code you already have. Nothing is handed to you finished.
 - **Each lesson starts from a problem in your code.** Components arrive when `App.svelte`
   is too big to read. Shared state arrives when passing the list down by hand has become
@@ -47,38 +47,38 @@ not teach it.
 
 From an empty project to a working list in one file.
 
-1. **First component** — scaffold a Vite + Svelte + TypeScript project and make the first
+- **00 · First component** — scaffold a Vite + Svelte + TypeScript project and make the first
    component your own.
-2. **State and events** — make the page respond with `$state`, `onclick` and `bind:value`.
-3. **Lists and conditionals** — a keyed list of books, an empty state, and a style for read
+- **01 · State and events** — make the page respond with `$state`, `onclick` and `bind:value`.
+- **02 · Lists and conditionals** — a keyed list of books, an empty state, and a style for read
    books.
 
 ### Chapter 2 — Structure and correctness
 
 Typed components, derived state, a generic component, and tests that hold it in place.
 
-4. **Components and props** — split `App.svelte` into typed components that talk through
+- **03 · Components and props** — split `App.svelte` into typed components that talk through
    callback props.
-5. **Derived state** — filters and counts that are always right, through a generic filter
+- **04 · Derived state** — filters and counts that are always right, through a generic filter
    component.
-6. **Testing components** — Vitest and Testing Library, so you stop clicking through the
+- **05 · Testing components** — Vitest and Testing Library, so you stop clicking through the
    app by hand.
 
 ### Chapter 3 — A real app
 
 Persistence, a shared store, snippets, and a production build.
 
-7. **Effects and persistence** — keep the list across reloads, and learn when not to use
+- **06 · Effects and persistence** — keep the list across reloads, and learn when not to use
    `$effect`.
-8. **Shared state** — move the list into a class in a `.svelte.ts` module.
-9. **Polish and ship** — a generic list component with snippets, transitions, and a
+- **07 · Shared state** — move the list into a class in a `.svelte.ts` module.
+- **08 · Polish and ship** — a generic list component with snippets, transitions, and a
    production build.
 
 ## Milestones
 
-- **After lesson 03:** a working reading list in one component.
-- **After lesson 06:** a structured, typed, tested app.
-- **After lesson 09:** a persistent app with shared state, as a production build.
+- **After lesson 02:** a working reading list in one component.
+- **After lesson 05:** a structured, typed, tested app.
+- **After lesson 08:** a persistent app with shared state, as a production build.
 
 ## Topics this course must cover
 
