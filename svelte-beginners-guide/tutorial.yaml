@@ -23,6 +23,7 @@ lessons:
   - lessons/02-lists-and-conditionals.md
   - lessons/03-components-and-props.md
   - lessons/04-derived-state.md
+  - lessons/05-testing-components.md
 
 workspace_kind: new-repository
 tutor_owned: [tutorial/STATE.md, tutorial/DESIGN.md]
