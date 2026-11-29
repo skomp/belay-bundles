@@ -25,6 +25,7 @@ lessons:
   - lessons/04-derived-state.md
   - lessons/05-testing-components.md
   - lessons/06-effects-and-persistence.md
+  - lessons/07-shared-state.md
 
 workspace_kind: new-repository
 tutor_owned: [tutorial/STATE.md, tutorial/DESIGN.md]
