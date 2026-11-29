@@ -53,8 +53,11 @@ matter here, and they differ in exactly the way this course cares about:
 | `svelte-ts` | `.ts` files, `tsconfig*.json`, and a `check` script: `svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json` |
 | `svelte` | plain JavaScript, `jsconfig.json`, `main.js`, `vite.config.js`, and **no** `check` script |
 
-The course's `check` validator runs `npm run check`. On the JavaScript template it fails
-with npm's "Missing script" error, because the script does not exist. If you pick the
+`npm run check` is how the learner checks their work. On the JavaScript template it fails
+with npm's "Missing script" error, because the script does not exist. The course's own
+`check` validator runs the `svelte-check` half of that script with `--fail-on-warnings`,
+so a warning fails it; on the JavaScript template it fails too, because there is no
+`tsconfig.app.json`. If you pick the
 template interactively, the framework is "Svelte" and the variant is "TypeScript". Passing
 `--template svelte-ts` on the command line skips that question altogether.
 
@@ -255,10 +258,11 @@ with `compilerOptions.runes` (`#runes-only`).
 
 - `scaffolded` passes: `svelte.config.js` exists in the workspace root.
 - `runes-forced` passes: `svelte.config.js` contains `runes: true`, inside `compilerOptions`
-  (read the file; a commented-out line would also match the pattern).
+  (read the file; the pattern skips a line commented out with `//` or `*`, but not every way
+  of disabling it).
 - `check` passes, and its summary line reads `svelte-check found 0 errors and 0 warnings`.
-  `npm run check` exits 0 even when there are warnings, so read the line, do not rely on the
-  exit code.
+  `npm run check` exits 0 even when there are warnings, so the learner reads the line; the
+  `check` validator itself fails on any warning.
 - `tutorial/` is still present in the workspace.
 - `in-browser`: with `npm run dev` running, the learner describes or shows a page with a
   styled heading and one book (title and author) that come from `App.svelte`, not the

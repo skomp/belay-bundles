@@ -44,8 +44,9 @@ ownership_policy: tutor-must-not-edit-learner-owned
 validators:
   node-present: { kind: command, command: [node, -e, "process.exit(+process.versions.node.split('.')[0] >= 20 ? 0 : 1)"] }
   scaffolded:   { kind: file-exists, path: svelte.config.js }
-  runes-forced: { kind: file-contains, path: svelte.config.js, pattern: 'runes:\s*true' }
-  check:        { kind: command, command: [npm, run, check] }
+  runes-forced: { kind: file-contains, path: svelte.config.js, pattern: '^[^/*]*runes:\s*true' }
+  check:        { kind: command, command: [npx, svelte-check, --tsconfig, ./tsconfig.app.json, --fail-on-warnings] }
+  check-config: { kind: command, command: [npx, tsc, -p, tsconfig.node.json] }
   test:         { kind: command, command: [npx, vitest, run] }
   build:        { kind: command, command: [npm, run, build] }
   in-browser:   { kind: manual }

@@ -2,7 +2,7 @@
 id: 07-shared-state
 title: Shared state
 design_refs: [state-ownership, persistence-format, runes-only]
-validators: [check, test, in-browser]
+validators: [check, check-config, test, in-browser]
 ---
 
 ## Purpose

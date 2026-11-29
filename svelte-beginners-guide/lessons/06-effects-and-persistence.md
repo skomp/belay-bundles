@@ -2,7 +2,7 @@
 id: 06-effects-and-persistence
 title: Effects and persistence
 design_refs: [persistence-format, book-model, state-ownership]
-validators: [check, test, in-browser]
+validators: [check, check-config, test, in-browser]
 ---
 
 ## Purpose

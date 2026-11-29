@@ -2,7 +2,7 @@
 id: 05-testing-components
 title: Testing components
 design_refs: [book-model]
-validators: [check, test]
+validators: [check, check-config, test]
 ---
 
 ## Purpose

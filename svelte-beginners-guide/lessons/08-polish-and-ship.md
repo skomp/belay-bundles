@@ -2,7 +2,7 @@
 id: 08-polish-and-ship
 title: Polish and ship
 design_refs: [state-ownership, runes-only]
-validators: [check, test, build, in-browser]
+validators: [check, check-config, test, build, in-browser]
 ---
 
 ## Purpose
