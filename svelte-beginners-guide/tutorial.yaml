@@ -1,0 +1,130 @@
+bundle_format: 1
+id: svelte-beginners-guide
+version: "1.0"
+report:
+  url: https://github.com/skomp/belay-bundles/issues/new
+  prefill: github
+title: "A Beginner's Guide to Svelte: Build a Reading List"
+description: >
+  Learn Svelte 5 as a TypeScript developer by building a small reading-list app, from an
+  empty Vite project to typed generic components, tests and a production build.
+teaching_method: >
+  You build one app from an empty project, and every lesson starts from a problem in the
+  code you already have. Svelte 5 runes only: when an answer from the web shows older
+  Svelte, the tutor says so and you write the modern form.
+subjects: [svelte, typescript, frontend, web]
+aliases: [svelte 5, svelte5, runes, sveltejs, javascript framework, reactive ui, reactivity, vite]
+level: beginner
+style: [project-driven, interactive]
+
+lessons: []
+
+workspace_kind: new-repository
+tutor_owned: [tutorial/STATE.md, tutorial/DESIGN.md]
+learner_owned:
+  - src/**
+  - index.html
+  - package.json
+  - package-lock.json
+  - vite.config.ts
+  - svelte.config.js
+  - "tsconfig*.json"
+ownership_policy: tutor-must-not-edit-learner-owned
+
+validators:
+  node-present: { kind: command, command: [node, -e, "process.exit(+process.versions.node.split('.')[0] >= 20 ? 0 : 1)"] }
+  scaffolded:   { kind: file-exists, path: svelte.config.js }
+  check:        { kind: command, command: [npm, run, check] }
+  test:         { kind: command, command: [npx, vitest, run] }
+  build:        { kind: command, command: [npm, run, build] }
+  in-browser:   { kind: manual }
+
+setup_validators:
+  - name: node-present
+    describe: confirms Node.js 20 or newer is on your PATH before the first lesson
+
+covers:
+  svelte-components:
+    summary: >
+      A .svelte file is one component: a script block, markup with curly-brace
+      expressions, and a style block whose rules are scoped to that component.
+    aliases: [components, svelte-file-structure, scoped-styles]
+  runes:
+    summary: >
+      Svelte 5 marks reactivity explicitly with $-prefixed compiler keywords such as
+      $state, $derived, $effect and $props, instead of inferring it from let and $:.
+    aliases: [runes-mode, svelte-5-runes]
+  reactive-state:
+    summary: >
+      A value declared with $state updates every expression and element that reads it
+      when it changes; objects and arrays are deeply reactive proxies, and
+      $state.snapshot gives a plain copy.
+    aliases: [state, $state, reactivity, deep-reactivity]
+  derived-state:
+    summary: >
+      A value computed from other state with $derived or $derived.by is recomputed
+      when its dependencies change and is never assigned or synchronised by hand.
+    aliases: [$derived, computed-values]
+  effects:
+    summary: >
+      $effect runs side effects such as writing to localStorage after the DOM updates
+      and re-runs when state it read changes; it is not a way to compute state.
+    aliases: [$effect, side-effects, effect-vs-derived]
+  typed-props:
+    summary: >
+      A component's props are destructured from $props() with a TypeScript type on the
+      destructuring; a child reports events through callback props, and $bindable marks
+      a prop a parent may bind to.
+    aliases: [props, $props, callback-props, $bindable]
+  generic-components:
+    summary: >
+      A component declares type parameters with the generics attribute on its script tag,
+      so its props stay precisely typed for every type it is used with.
+    aliases: [generics, generic-svelte-components]
+  snippets:
+    summary: >
+      A snippet is a reusable piece of markup passed to a component as a prop, typed
+      with Snippet<[Args]> and rendered with {@render}; it replaces Svelte 4 slots.
+    aliases: [snippet, "{@render}", slots-replacement]
+  svelte-component-testing:
+    summary: >
+      Components are rendered in Vitest with @testing-library/svelte under jsdom, queried
+      by role and text, and driven as a user would; the test run must resolve Svelte's
+      browser build.
+    aliases: [component-testing, vitest, testing-library]
+  shared-state-modules:
+    summary: >
+      Runes work in .svelte.ts modules and in class fields, so shared state can be one
+      exported class instance; exported state is never reassigned, and destructuring it
+      loses reactivity.
+    aliases: [shared-state, svelte-ts-modules, runes-in-classes, stores]
+  svelte-transitions:
+    summary: >
+      The transition: directive animates an element entering or leaving the DOM;
+      transitions are local by default and play only when their own block changes.
+    aliases: [transitions, animation]
+  svelte-4-vs-5:
+    summary: >
+      Recognise Svelte 4 syntax (export let, $:, on:click, slots, stores) and translate
+      it to the Svelte 5 runes form instead of mixing the two.
+    aliases: [legacy-syntax, svelte-4-migration]
+
+assumes:
+  typescript:
+    level: advanced
+    summary: >
+      Write strictly typed TypeScript without instruction: interfaces, union and literal
+      types, generics with constraints, narrowing, and reading tsc errors.
+  html-and-css:
+    level: working
+    summary: >
+      Write semantic HTML forms and lists, and style them with ordinary CSS selectors.
+  npm-and-terminal:
+    level: working
+    summary: >
+      Run npm scripts and npx commands from a shell, install packages, and read the
+      output of a failed command.
+
+one_task_at_a_time: true
+solution_code: on-request-only
+advance_on: validated-evidence-only

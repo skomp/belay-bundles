@@ -2,8 +2,8 @@
 
 **Bundle id:** `svelte-beginners-guide`
 **Scale:** standard (9 lessons, several sittings)
-**Status:** draft, pending author approval
-**Date:** 2026-11-29 (revised 2026-11-29: the learner is proficient in TypeScript)
+**Status:** approved
+**Date:** 2026-11-29 (revised 2026-11-29: the learner is proficient in TypeScript; approved 2026-11-29)
 
 A project-driven introduction to Svelte 5 for TypeScript developers: the learner builds
 one small reading-list app, lesson by lesson, from an empty Vite project to typed generic
