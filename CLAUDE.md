@@ -103,9 +103,9 @@ A ruling only the author can make — for example whether a project skeleton cou
 (`belay-authoring#11`) — stays pending in writing until the author makes it. Do not
 pre-empt it, and pass it to the session that owns the file it changes.
 
-## Three toolkit traps that cost this repository time
+## Toolkit traps that cost this repository time
 
-Each was hit while building `pico-ps2-usb-adapter` on 2026-09-29, each is filed against the
+The first three were hit while building `pico-ps2-usb-adapter` on 2026-09-29, each is filed against the
 repository that must fix it, and each will keep happening until it is.
 
 **A lesson title containing `": "` produces frontmatter that is not valid YAML.**
@@ -128,6 +128,31 @@ repair.** A lesson-folder file that no `LESSON.md` names is a check 6 finding; d
 as a lesson-scope supply clears that finding; but the tool checks validity *before* its own
 edit and refuses. The way out is the format's other remedy — have the `LESSON.md` name its
 material file — and then declare it. Filed as `belay-authoring#28`.
+
+**`lesson.py add` numbers lessons from `00`.** The number is the 0-based position in
+`lessons`. A spec drafted with lessons 01 to 09 ends up as files 00 to 08, and every
+"lesson NN" in `SPEC.md`, `COURSE.md` and `DESIGN.md` must shift with it. Number the arc
+from 00 in the spec from the start. Hit on `svelte-beginners-guide`, 2026-11-29.
+
+## Probe the real toolchain before you write an instructive failure
+
+An arc row's "instructive failure" is a claim about what a tool does. Run it on a real
+scaffold before the lessons are written, and put the measurements in the dispatch brief.
+On `svelte-beginners-guide` (2026-11-29) a probe of one fresh `npm create vite` project
+found five spec rows wrong, among them:
+
+- a Svelte component with no runes compiles in legacy mode, so the planned "plain `let`
+  does not update" failure could not happen until the lesson forced `runes: true`;
+- `create-vite`'s "Remove existing files" answer, in a non-empty workspace, deletes
+  `tutorial/` — the course instance itself;
+- `npm run check` (`svelte-check`) exits 0 on warnings, so a validator that runs it does not
+  enforce a zero-warning rule; run the tool with `--fail-on-warnings` instead;
+- a plain generic component does not catch a misspelt literal, because `T` is inferred from
+  every argument; only `NoInfer` does.
+
+The lesson authors then measured the rest, and every chapter found at least one more. Ask
+for that in the brief: "be sceptical of the spec rows, and report a failure that cannot
+happen as described".
 
 ## A total is not a grade
 

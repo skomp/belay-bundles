@@ -64,6 +64,7 @@ The mechanical rule:
 | `portable-bytebeat-wav` | Make Music with Integer Arithmetic | programming, audio, bytebeat, binary-formats | beginner-to-intermediate |
 | `portable-fixed-window-rate-limiter` | Build a Fixed-Window Rate Limiter | programming, testing, api-design, rate-limiting | intermediate |
 | `rust-automaton-db` | Learn Rust by Building AutomatonDB | rust, databases, distributed-systems | intermediate-to-advanced |
+| `svelte-beginners-guide` | A Beginner's Guide to Svelte: Build a Reading List | svelte, typescript, frontend, web | beginner |
 | `webgl-typescript-scene` | Learn WebGL 2 by Building a 3D Scene | webgl2, computer-graphics, typescript | intermediate |
 
 ## Licence
