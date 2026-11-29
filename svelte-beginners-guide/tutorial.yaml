@@ -17,7 +17,8 @@ aliases: [svelte 5, svelte5, runes, sveltejs, javascript framework, reactive ui,
 level: beginner
 style: [project-driven, interactive]
 
-lessons: []
+lessons:
+  - lessons/00-first-component.md
 
 workspace_kind: new-repository
 tutor_owned: [tutorial/STATE.md, tutorial/DESIGN.md]

@@ -1,6 +1,6 @@
 ---
 tutorial_id: svelte-beginners-guide
-active_lesson: lessons/01-first-component.md
+active_lesson: lessons/00-first-component.md
 status: not-started
 updated: null
 ---
