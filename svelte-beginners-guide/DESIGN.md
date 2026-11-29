@@ -27,7 +27,7 @@ model is fixed. Resolved.
 
 ## Runes only {#runes-only}
 
-Svelte 5 runes mode only: `$state`, `$derived`, `$effect`, `$props`, `$bindable`, event
+Svelte 5 runes mode only, forced for the whole project by `compilerOptions: { runes: true }` in `svelte.config.js` (lesson 00). Without it, a component that uses no rune compiles in legacy mode, where a plain `let` is reactive and `export let` works, which hides exactly the mistakes this course teaches from. Runes: `$state`, `$derived`, `$effect`, `$props`, `$bindable`, event
 attributes (`onclick`), snippets and `{@render}`.
 
 Not written in this course: `export let`, `$:`, `on:` directives, `<slot>`,

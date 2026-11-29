@@ -32,6 +32,7 @@ workspace_kind: new-repository
 tutor_owned: [tutorial/STATE.md, tutorial/DESIGN.md]
 learner_owned:
   - src/**
+  - public/**
   - index.html
   - package.json
   - package-lock.json
@@ -43,6 +44,7 @@ ownership_policy: tutor-must-not-edit-learner-owned
 validators:
   node-present: { kind: command, command: [node, -e, "process.exit(+process.versions.node.split('.')[0] >= 20 ? 0 : 1)"] }
   scaffolded:   { kind: file-exists, path: svelte.config.js }
+  runes-forced: { kind: file-contains, path: svelte.config.js, pattern: 'runes:\s*true' }
   check:        { kind: command, command: [npm, run, check] }
   test:         { kind: command, command: [npx, vitest, run] }
   build:        { kind: command, command: [npm, run, build] }
