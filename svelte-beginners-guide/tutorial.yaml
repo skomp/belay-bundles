@@ -21,6 +21,7 @@ lessons:
   - lessons/00-first-component.md
   - lessons/01-state-and-events.md
   - lessons/02-lists-and-conditionals.md
+  - lessons/03-components-and-props.md
 
 workspace_kind: new-repository
 tutor_owned: [tutorial/STATE.md, tutorial/DESIGN.md]
