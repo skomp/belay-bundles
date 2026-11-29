@@ -124,6 +124,22 @@ tutorials:
     source:
       type: local
       path: rust-automaton-db
+  - id: svelte-beginners-guide
+    title: "A Beginner's Guide to Svelte: Build a Reading List"
+    description: >
+      Learn Svelte 5 as a TypeScript developer by building a small reading-list app,
+      from an empty Vite project to typed generic components, tests and a production
+      build.
+    subjects: [svelte, typescript, frontend, web]
+    aliases: [svelte 5, svelte5, runes, sveltejs, javascript framework, reactive ui, reactivity, vite]
+    level: beginner
+    style: [project-driven, interactive]
+    scope: "9 lessons; a few weeks"
+    optional_lesson_count: 0
+    workspace_kind: new-repository
+    source:
+      type: local
+      path: svelte-beginners-guide
   - id: webgl-typescript-scene
     title: Learn WebGL 2 by Building a 3D Scene
     description: >
