@@ -223,8 +223,11 @@ two books, and tick one: it stays on screen. Ask them which handler forgot, and 
 handlers a fourth operation would add to the list of places that must remember. If they
 initialised the copy from the list and `check` printed `state_referenced_locally`, read that
 warning with them; if it did not, point out that the compiler was silent and the bug was
-there anyway. Then rewrite it as `$derived.by` and delete every line that kept the copy in
-sync.
+there anyway, then show them the warning on purpose. In a scratch component where `books` is
+reassigned, have them declare `let visible = $state(books.filter(...))`, ask them to predict
+what `check` will say, run it, read the warning and say what it is telling them, and delete
+the scratch component. Then rewrite the copy as `$derived.by` and delete every line that kept
+it in sync.
 
 Then extract `FilterBar`. Have the learner write it with `string` first, use it from
 `App.svelte` with `bind:value`, and confirm the filters work. If they write `bind:value`
@@ -261,8 +264,10 @@ All, Unread and Read, watching the list and the count.
   books, and the "n of m read" count matching the list after an add, a toggle and a removal,
   including toggling a book while Unread is selected (it disappears from the view and the
   count changes).
-- The learner can explain why a filtered list in `$state` drifted and which operation exposed
-  it, and why `$derived` cannot drift.
+- The learner can explain why a filtered list in `$state` drifts and which operation would
+  expose it, and why `$derived` cannot drift.
+- The learner can say what `state_referenced_locally` is telling them, and why its silence
+  does not mean a `$state` copy of other state is safe.
 - The learner can explain why the plain generic `FilterBar` accepted the misspelling, and what
   their fix changed about where `T` is inferred from.
 - The learner can say why `bind:` needed `$bindable` in the child, and why the filter is

@@ -1,7 +1,7 @@
 ---
 id: 08-polish-and-ship
 title: Polish and ship
-design_refs: [state-ownership, runes-only]
+design_refs: [book-model, state-ownership, runes-only]
 validators: [check, check-config, test, build, in-browser]
 ---
 
@@ -233,8 +233,9 @@ go through add, toggle, filter, remove and reload against the built app.
   optional `Snippet`, guards `empty`, keys its `{#each}` by a stable key, and does not
   import the store or `Book`; no slot syntax anywhere.
 - The learner can explain why `Snippet<T>` is wrong; why the first book added to an empty
-  list did not animate (local transitions, the parent block); and why `dist/index.html`
-  opened from disk is blank and what `preview` provides.
+  list would not animate if the `{#each}` sat inside a switching `{#if}` (local transitions,
+  the parent block); and why `dist/index.html` opened from disk is blank and what `preview`
+  provides.
 
 ## On completion, persist
 

@@ -264,6 +264,8 @@ with `compilerOptions.runes` (`#runes-only`).
   `npm run check` exits 0 even when there are warnings, so the learner reads the line; the
   `check` validator itself fails on any warning.
 - `tutorial/` is still present in the workspace.
+- The learner can say what "Remove existing files and continue" (or `--overwrite`) would have
+  done to `tutorial/`.
 - `in-browser`: with `npm run dev` running, the learner describes or shows a page with a
   styled heading and one book (title and author) that come from `App.svelte`, not the
   template's demo page.

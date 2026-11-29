@@ -57,7 +57,7 @@ export function clear() { books = []; }
 ```
 
 `$state` is a compile-time transformation of a **variable**: the compiler rewrites every
-read and write of `books` inside this module into a signal access. An importing module sees
+read and write of `books` inside this module into a signal access (a signal is Svelte's internal reactive cell). An importing module sees
 an ordinary binding. Mutation through the proxy (`books.push(...)`) is visible everywhere,
 because everyone holds the same proxy; reassignment replaces the module's own signal value
 and cannot reach the importers. Svelte refuses to compile it:
@@ -93,7 +93,7 @@ property of the instance, never the export.
 ### Destructuring takes a snapshot
 
 ```ts
-const { unreadCount } = store;
+const { readCount } = store;
 ```
 
 reads the getter **once** and copies the number into a local `const`. The local never
@@ -102,7 +102,7 @@ adding and toggling a book, the destructured value still read `0` while `store.r
 read `1`). The same holds for `let { books } = store`: the local holds today's array, and
 the next operation that reassigns `this.books` (a `filter` in `remove`, say) leaves it
 pointing at a stale one. `check` is silent about all of this. Read through the instance  - 
-`store.unreadCount` - at the point of use.
+`store.readCount` - at the point of use.
 
 ### Methods lose `this`
 

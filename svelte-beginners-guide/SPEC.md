@@ -87,7 +87,9 @@ a visual result, and it is never the only validator after lesson 00.
 
 **none.** Decided in the interview: the learner scaffolds the project themselves in lesson
 00 with `npm create vite@latest`, and installs the test tooling themselves in lesson 05.
-Both need the network, so the bundle could not ship their results.
+The scaffold stays with the learner because scaffolding into a non-empty directory without
+losing `tutorial/` is itself an objective of lesson 00. The test tooling install needs the
+network, so the bundle could not ship its result.
 
 ## Durable decisions
 
@@ -172,6 +174,7 @@ assumes: typescript (proficient); html and css (working); npm and a terminal (wo
 - 2026-11-29: the lesson authors ran every instructive failure against a real scaffold, and the arc rows now name the failures as measured. Two changes of substance. Lesson 04: a plain generic `FilterBar` does not catch a misspelt option, and the lesson reaches `NoInfer`. Lesson 08: transitions break the lesson 05 tests under jsdom, so the lesson teaches the stub and `waitFor`.
 - 2026-11-29: `npm run check` exits 0 on warnings, so the `check` validator now runs `svelte-check --fail-on-warnings` directly. The script's `tsc` half became the `check-config` validator, used from lesson 05 on, where `vite.config.ts` gains a `test` block.
 - 2026-11-29: `tutor_owned` follows the house form, `[tutorial/STATE.md, tutorial/DESIGN.md]`.
+- 2026-11-29: the course-quality audit's proposals P1 to P8 were applied: fallbacks and completion conditions for the usage-site error (03), `state_referenced_locally` (04) and the effect loop (06); a completion condition for the scaffold's unsafe answer (00); `book-model` cited by 08; lesson 07 prose fixes; completion conditions in 04 and 08 that no longer presuppose a mistake; and the 06 persist note.
 
 ## Open questions
 

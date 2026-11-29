@@ -222,7 +222,11 @@ Watch the callback names. If the learner names a prop `onchange` or `onclick`, o
 `onclick` to `<BookItem>` expecting it to fire, or writes `on:toggle` from a Svelte 4
 example, `check` reports one of the three errors in Theory. Have them read it and say which
 of the two things - element attribute or component prop - they were writing. The fix is a
-domain name and a domain signature, called from the element's own handler.
+domain name and a domain signature, called from the element's own handler. If none of these
+errors has come up by the time `BookItem` is wired, have the learner pass `onclick={...}` to
+`<BookItem>` once and ask them to predict what `check` will say, then let them run it. Have
+them read the error at the usage site in `App.svelte`, say which part of `BookItem`'s
+`Props` produced it, and remove the attribute again.
 
 Extract `BookForm` second. It owns its two input fields; on submit it calls `onAdd` with the
 title and author, and the decision of how to build a `Book` (including the id from
@@ -254,6 +258,8 @@ started: it should now read as "the list, the operations on it, and where its pi
   is still wrong under `#state-ownership`, and why `check` did not catch it.
 - The learner can say the difference between `onclick` on a `<button>` and `onToggle` on
   `<BookItem>`.
+- The learner can trace a `check` error at a `<BookItem>` usage site to the `Props` type that
+  produced it.
 
 ## On completion, persist
 

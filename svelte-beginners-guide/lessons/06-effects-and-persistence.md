@@ -219,7 +219,10 @@ If the learner proposes any second effect - tracking a "last saved" time in stat
 normalising or sorting the list in an effect, or keeping a filtered list in sync - let
 them run it if it loops, read `effect_update_depth_exceeded` together, and replace it with
 `$derived` or delete it. If it does not loop but computes state, say plainly that it is the
-`04-derived-state` drift again and have them rewrite it; no validator will.
+`04-derived-state` drift again and have them rewrite it; no validator will. If the learner
+proposes no second effect, show them the `saves` effect from Theory and ask them to predict
+what it will do. Have them add it for one reload, read `effect_update_depth_exceeded` in the
+browser console, say why it loops, and delete it.
 
 ## Completion conditions
 
@@ -236,15 +239,17 @@ them run it if it loops, read `effect_update_depth_exceeded` together, and repla
   the key and shape match `#persistence-format`.
 - The learner can say why `as Book[]` is not a check, and why the unread count is
   `$derived` and the save is `$effect`.
+- The learner can say why an effect that writes state it reads loops.
 
 ## On completion, persist
 
 Record in the instance's `STATE.md` that persistence is in place: the name and location of
 the loading function and the type guard, where the saving `$effect` lives, and how the tests
 reset `localStorage`. Note in `DESIGN.md` any choice the learner made beyond
-`#persistence-format` - for example, that one malformed element discards the whole list
-rather than being filtered out - because `07-shared-state` moves this code and must keep
-the behaviour.
+`#persistence-format` - for example, whether a discarded stored value is logged as a
+console warning, or overwritten at once - because `07-shared-state` moves this code and must keep the
+behaviour. That one malformed element discards the whole list is fixed by
+`#persistence-format`, not a learner choice.
 
 ## Optional deeper paths
 
